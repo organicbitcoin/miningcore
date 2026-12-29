@@ -5,6 +5,9 @@ namespace Miningcore.Blockchain.Bitcoin.Configuration;
 
 public class BitcoinPoolConfigExtra
 {
+    // Limit a coordinated OBTC test to one submitblock attempt per pool process.
+    public bool ObtcSingleBlock { get; set; }
+
     public BitcoinAddressType AddressType { get; set; } = BitcoinAddressType.Legacy;
 
     /// <summary>

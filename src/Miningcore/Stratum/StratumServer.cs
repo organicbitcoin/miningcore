@@ -213,7 +213,7 @@ public abstract class StratumServer
         switch(ex)
         {
             case SocketException sockEx:
-                if(!ignoredSocketErrors.Contains(sockEx.ErrorCode))
+                if(ignoredSocketErrors?.Contains(sockEx.ErrorCode) != true)
                     logger.Error(() => $"[{connection.ConnectionId}] Connection error: {ex}");
                 break;
 

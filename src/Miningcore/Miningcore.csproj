@@ -119,7 +119,7 @@
     </ItemGroup>
 
     <!-- Build library binaries from source on Linux -->
-    <Target Name="BuildNativeLibsLinux" AfterTargets="AfterBuild" Condition="'$(IsLinux)' == 'true'">
+    <Target Name="BuildNativeLibsLinux" AfterTargets="AfterBuild" Condition="'$(IsLinux)' == 'true' and '$(SkipNativeLibs)' != 'true'">
         <Exec Command="(cd $(ProjectDir) &amp;&amp; sh build-libs-linux.sh $(OutDir))" />
     </Target>
 
@@ -132,7 +132,7 @@
     </Target>
 
     <!-- Include library binaries in publish on Linux -->
-    <Target Name="NativeLibsPublishIncludeLinux" BeforeTargets="PrepareForPublish" Condition="'$(IsLinux)' == 'true'">
+    <Target Name="NativeLibsPublishIncludeLinux" BeforeTargets="PrepareForPublish" Condition="'$(IsLinux)' == 'true' and '$(SkipNativeLibs)' != 'true'">
         <ItemGroup>
             <Libs Include="$(OutDir)*.so" />
             <ContentWithTargetPath Include="@(Libs->'%(FullPath)')" RelativePath="%(Libs.Identity)" TargetPath="%(Libs.Filename)%(Libs.Extension)" CopyToPublishDirectory="PreserveNewest" />

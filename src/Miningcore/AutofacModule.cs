@@ -147,6 +147,7 @@ public class AutofacModule : Module
         // Bitcoin and family
 
         builder.RegisterType<BitcoinJobManager>();
+        builder.RegisterType<ObtcJobManager>();
 
         //////////////////////
         // Cryptonote

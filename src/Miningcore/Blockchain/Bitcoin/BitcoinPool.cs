@@ -360,8 +360,10 @@ public class BitcoinPool : PoolBase
 
     protected override async Task SetupJobManager(CancellationToken ct)
     {
-        manager = ctx.Resolve<BitcoinJobManager>(
-            new TypedParameter(typeof(IExtraNonceProvider), new BitcoinExtraNonceProvider(poolConfig.Id, clusterConfig.InstanceId)));
+        var nonce = new TypedParameter(typeof(IExtraNonceProvider), new BitcoinExtraNonceProvider(poolConfig.Id, clusterConfig.InstanceId));
+        manager = coin.Subfamily == BitcoinSubfamily.OrganicBitcoin
+            ? ctx.Resolve<ObtcJobManager>(nonce)
+            : ctx.Resolve<BitcoinJobManager>(nonce);
 
         manager.Configure(poolConfig, clusterConfig);
 

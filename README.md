@@ -1,3 +1,12 @@
+## Organic Bitcoin mining
+
+This fork adds SHA-256d Stratum V1 mining for Organic Bitcoin to Miningcore
+74.0.1.0. Use the `organicbitcoin` coin ID. See the [operator guide](docs/organicbitcoin.md)
+for the [testnet configuration](examples/organicbitcoin_pool.json), a local
+two-node mining test and the single-block submission limit.
+
+The upstream Miningcore documentation follows.
+
 [![Build status](https://ci.appveyor.com/api/projects/status/nbvaa55gu3icd1q8?svg=true)](https://ci.appveyor.com/project/oliverw/miningcore)
 [![.NET](https://github.com/oliverw/miningcore/actions/workflows/dotnet.yml/badge.svg)](https://github.com/oliverw/miningcore/actions/workflows/dotnet.yml)
 [![license](https://img.shields.io/github/license/mashape/apistatus.svg)]()

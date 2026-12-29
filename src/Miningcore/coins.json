@@ -1837,6 +1837,28 @@
         "explorerTxLink": "https://explorer.powx.org/tx/{0}",
         "explorerAccountLink": "https://explorer.powx.org/address/{0}"
     },
+    "organicbitcoin": {
+        "name": "Organic Bitcoin",
+        "symbol": "OBTC",
+        "family": "bitcoin",
+        "subfamily": "organicbitcoin",
+        "website": "https://organicbitcoin.org/",
+        "coinbaseHasher": {
+            "hash": "sha256d"
+        },
+        "headerHasher": {
+            "hash": "sha256d"
+        },
+        "blockHasher": {
+            "hash": "reverse",
+            "args": [
+                {
+                    "hash": "sha256d"
+                }
+            ]
+        },
+        "coinbaseIgnoreAuxFlags": true
+    },
     "paccoin": {
         "name": "Paccoin",
         "symbol": "PAC",

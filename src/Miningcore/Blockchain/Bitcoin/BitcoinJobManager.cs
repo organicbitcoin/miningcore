@@ -59,9 +59,17 @@ public class BitcoinJobManager : BitcoinJobManagerBase<BitcoinJob>
         return new RpcResponse<BlockTemplate>(result!.ResultAs<BlockTemplate>());
     }
 
-    private BitcoinJob CreateJob()
+    protected virtual BitcoinJob CreateJob()
     {
         return new();
+    }
+
+    protected virtual Task<bool> ValidateJobAsync(BitcoinJob job, CancellationToken ct) => Task.FromResult(true);
+
+    protected override Task<SubmitResult> SubmitBlockAsync(Share share, string blockHex, CancellationToken ct)
+    {
+        logger.Info(() => $"Submitting block {share.BlockHeight} [{share.BlockHash}]");
+        return base.SubmitBlockAsync(share, blockHex, ct);
     }
 
     protected override void PostChainIdentifyConfigure()
@@ -112,6 +120,9 @@ public class BitcoinJobManager : BitcoinJobManagerBase<BitcoinJob>
                     poolConfig, extraPoolConfig, clusterConfig, clock, poolAddressDestination, network, isPoS,
                     ShareMultiplier, coin.CoinbaseHasherValue, coin.HeaderHasherValue,
                     !isPoS ? coin.BlockHasherValue : coin.PoSBlockHasherValue ?? coin.BlockHasherValue);
+
+                if(!await ValidateJobAsync(job, ct))
+                    return (false, false);
 
                 lock(jobLock)
                 {
@@ -252,8 +263,6 @@ public class BitcoinJobManager : BitcoinJobManagerBase<BitcoinJob>
         // if block candidate, submit & check if accepted by network
         if(share.IsBlockCandidate)
         {
-            logger.Info(() => $"Submitting block {share.BlockHeight} [{share.BlockHash}]");
-
             var acceptResponse = await SubmitBlockAsync(share, blockHex, ct);
 
             // is it still a block candidate?

@@ -45,7 +45,14 @@ public class BlockTemplate
     /// <summary>
     /// Maximum allowable input to coinbase transaction, including the generation award and transaction fees (in Satoshis)
     /// </summary>
-    public long CoinbaseValue { get; set; }
+    public long CoinbaseValue
+    {
+        get => coinbaseValue.GetValueOrDefault();
+        set => coinbaseValue = value;
+    }
+
+    private long? coinbaseValue;
+    internal bool HasCoinbaseValue => coinbaseValue.HasValue;
 
     /// <summary>
     /// The hash target
@@ -87,6 +94,9 @@ public class BlockTemplate
     /// </summary>
     [JsonProperty("default_witness_commitment")]
     public string DefaultWitnessCommitment { get; set; }
+
+    [JsonProperty("default_expiry_commitment")]
+    public string DefaultExpiryCommitment { get; set; }
 
     [JsonExtensionData]
     public IDictionary<string, object> Extra { get; set; }
