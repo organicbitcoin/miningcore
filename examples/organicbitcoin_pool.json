@@ -1,0 +1,52 @@
+{
+    "logging": {
+        "level": "info",
+        "enableConsoleLog": true,
+        "enableConsoleColors": false
+    },
+    "api": { "enabled": false },
+    "notifications": { "enabled": false },
+    "paymentProcessing": { "enabled": false },
+    "persistence": {
+        "postgres": {
+            "host": "127.0.0.1",
+            "port": 5432,
+            "user": "miningcore",
+            "password": "REPLACE_WITH_DATABASE_PASSWORD",
+            "database": "miningcore"
+        }
+    },
+    "pools": [
+        {
+            "id": "organicbitcoin-test",
+            "enabled": true,
+            "coin": "organicbitcoin",
+            "address": "REPLACE_WITH_YOUR_OBTC_TESTNET_ADDRESS",
+            "obtcSingleBlock": true,
+            "blockRefreshInterval": 1000,
+            "jobRebroadcastTimeout": 30,
+            "clientConnectionTimeout": 600,
+            "banning": {
+                "enabled": true,
+                "time": 600,
+                "invalidPercent": 50,
+                "checkThreshold": 50
+            },
+            "ports": {
+                "3052": {
+                    "listenAddress": "127.0.0.1",
+                    "difficulty": 0.000000001
+                }
+            },
+            "daemons": [
+                {
+                    "host": "127.0.0.1",
+                    "port": 19528,
+                    "user": "obtc",
+                    "password": "REPLACE_WITH_NODE_RPC_PASSWORD"
+                }
+            ],
+            "paymentProcessing": { "enabled": false }
+        }
+    ]
+}

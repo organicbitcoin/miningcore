@@ -52,6 +52,7 @@ public abstract class BitcoinJobManagerBase<TJob> : JobManagerBase<TJob>
     protected TimeSpan jobRebroadcastTimeout;
     protected Network network;
     protected IDestination poolAddressDestination;
+    protected virtual string NetworkInfoCommand => BitcoinCommands.GetNetworkInfo;
 
     protected virtual object[] GetBlockTemplateParams()
     {
@@ -225,7 +226,7 @@ public abstract class BitcoinJobManagerBase<TJob> : JobManagerBase<TJob>
         {
             var results = await rpc.ExecuteBatchAsync(logger, ct,
                 new RpcRequest(BitcoinCommands.GetMiningInfo),
-                new RpcRequest(BitcoinCommands.GetNetworkInfo),
+                new RpcRequest(NetworkInfoCommand),
                 new RpcRequest(BitcoinCommands.GetNetworkHashPS)
             );
 
@@ -256,7 +257,7 @@ public abstract class BitcoinJobManagerBase<TJob> : JobManagerBase<TJob>
 
     protected record SubmitResult(bool Accepted, string CoinbaseTx);
 
-    protected async Task<SubmitResult> SubmitBlockAsync(Share share, string blockHex, CancellationToken ct)
+    protected virtual async Task<SubmitResult> SubmitBlockAsync(Share share, string blockHex, CancellationToken ct)
     {
         var submitBlockRequest = hasSubmitBlockMethod
             ? new RpcRequest(BitcoinCommands.SubmitBlock, new[] { blockHex })
@@ -389,7 +390,7 @@ public abstract class BitcoinJobManagerBase<TJob> : JobManagerBase<TJob>
         if(hasLegacyDaemon)
             return await AreDaemonsConnectedLegacyAsync(ct);
 
-        var response = await rpc.ExecuteAsync<NetworkInfo>(logger, BitcoinCommands.GetNetworkInfo, ct);
+        var response = await rpc.ExecuteAsync<NetworkInfo>(logger, NetworkInfoCommand, ct);
 
         return response.Error == null && response.Response?.Connections > 0;
     }
@@ -504,6 +505,11 @@ public abstract class BitcoinJobManagerBase<TJob> : JobManagerBase<TJob>
         else
             throw new PoolStartupException("Unable detect block submission RPC method", poolConfig.Id);
 
+        await StartJobUpdatesAsync(ct);
+    }
+
+    protected async Task StartJobUpdatesAsync(CancellationToken ct)
+    {
         if(!hasLegacyDaemon)
             await UpdateNetworkStatsAsync(ct);
         else

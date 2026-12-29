@@ -140,8 +140,8 @@ public enum BitcoinSubfamily
     [EnumMember(Value = "none")]
     None,
 
-    //[EnumMember(Value = "florincoin")]
-    //Florincoin,
+    [EnumMember(Value = "organicbitcoin")]
+    OrganicBitcoin,
 }
 
 public partial class BitcoinTemplate : CoinTemplate
